@@ -22,7 +22,21 @@ export const project = defineType({
       options: { hotspot: true },
       description: "Shown in the menu. Add a cover video below to animate it.",
     }),
-    defineField({ name: "coverVideo", title: "Cover video (optional)", type: "file", options: { accept: "video/mp4" } }),
+    defineField({
+      name: "coverVideo",
+      title: "Cover video (optional)",
+      type: "file",
+      options: { accept: "video/mp4" },
+      description: "Plays at the top of the project page. MP4 (H.264), at most 1920px wide.",
+    }),
+    defineField({
+      name: "coverVideoPreview",
+      title: "Cover video, small version for the menu (optional)",
+      type: "file",
+      options: { accept: "video/mp4" },
+      description:
+        "Animates the project's tile on the home page. Keep it small: about 640px wide and under 300 KB. Without it the tile shows the still cover.",
+    }),
     defineField({
       name: "blocks",
       title: "Page content",

@@ -17,7 +17,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className='bg-black h-full'>
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="preload" href="/fonts/SuisseScreen-Regular-WebTrial.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/SuisseScreen-Bold-WebTrial.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body className="flex max-w-screen-2xl relative mx-auto h-full bg-neutral-950 text-white overflow-hidden">
         <DataProvider projects={menuProjects} allProjects={allProjects}>

@@ -22,6 +22,7 @@ const toMenuList = (projects) => [
     description: p.description ?? "",
     cover: p.cover,
     coverVideoUrl: p.coverVideoUrl,
+    coverVideoPreviewUrl: p.coverVideoPreviewUrl,
   })),
 ];
 

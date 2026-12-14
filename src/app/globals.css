@@ -9,25 +9,20 @@
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 }
 
+/* woff2 is supported by every browser we care about; swap shows fallback text while it loads. */
 @font-face {
   font-family: 'Suisse Screen';
-  src: url('/fonts/SuisseScreen-Regular-WebTrial.woff2') format('woff2'),
-       url('/fonts/SuisseScreen-Regular-WebTrial.woff') format('woff'),
-       url('/fonts/SuisseScreen-Regular-WebTrial.ttf') format('truetype'),
-       url('/fonts/SuisseScreen-Regular-WebTrial.eot') format('embedded-opentype');
-  /* Additional font formats if necessary */
+  src: url('/fonts/SuisseScreen-Regular-WebTrial.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Suisse Screen';
-  src: url('/fonts/SuisseScreen-Bold-WebTrial.woff2') format('woff2'),
-       url('/fonts/SuisseScreen-Bold-WebTrial.woff') format('woff'),
-       url('/fonts/SuisseScreen-Bold-WebTrial.ttf') format('truetype'),
-       url('/fonts/SuisseScreen-Bold-WebTrial.eot') format('embedded-opentype');
-  /* Additional font formats if necessary */
+  src: url('/fonts/SuisseScreen-Bold-WebTrial.woff2') format('woff2');
   font-weight: bold;
-  font-style: bold;
+  font-style: normal;
+  font-display: swap;
 }
 
 @keyframes rotation {

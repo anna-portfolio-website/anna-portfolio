@@ -3,7 +3,7 @@ import type { About, Project, ProjectSummary, SiteSettings } from "./types";
 
 const IMAGE = `{..., asset->{_id, url, metadata{dimensions, lqip}}}`;
 
-const SUMMARY = `title, "slug": slug.current, role, description, cover${IMAGE}, "coverVideoUrl": coverVideo.asset->url`;
+const SUMMARY = `title, "slug": slug.current, role, description, cover${IMAGE}, "coverVideoUrl": coverVideo.asset->url, "coverVideoPreviewUrl": coverVideoPreview.asset->url`;
 
 /** All projects (every one gets a page). */
 export const getProjects = () =>

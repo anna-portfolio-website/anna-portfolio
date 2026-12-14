@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <div className="max-w-screen-xl py-24 px-6 mx-auto text-sm sm:text-base">
-      <CoverImage project={project} />
+      <CoverImage project={project} variant="page" />
       <ProjectBlocks blocks={project.blocks ?? []} />
     </div>
   );

@@ -10,7 +10,7 @@ import { usePathname } from 'next/navigation';
 /* Framer Motion */
 import { useAnimate, motion } from "framer-motion"
 /* Components */
-import CoverImage from './coverImage.jsx';
+import CoverImage from './coverImage';
 
 function MenuItem({
         project, //project data {name, id, type, videoUrl}
@@ -78,7 +78,7 @@ function MenuItem({
             {project.type === 'project' &&
                 <>
                     <div className='h-full aspect-4/3 rounded-sm overflow-hidden box-content shadow-lg'>
-                        <CoverImage project={project} />
+                        <CoverImage project={project} variant="menu" />
                     </div>
                     <Link href={`/projects/${project.id}/`} className='absolute w-full h-full z-10 top-0 left-0' />
                     <div className='project_header absolute w-full flex flex-1'

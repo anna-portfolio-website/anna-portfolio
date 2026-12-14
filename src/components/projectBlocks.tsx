@@ -25,7 +25,7 @@ export default function ProjectBlocks({ blocks }: { blocks: ProjectBlock[] }) {
           case "vimeoBlock":
             return (
               <div key={block._key} className="w-full" style={{ aspectRatio: block.aspectRatio ?? 16 / 9 }}>
-                <VideoPlayer url={block.url} placeholder="" />
+                <VideoPlayer url={block.url} />
               </div>
             );
           case "textBlock":

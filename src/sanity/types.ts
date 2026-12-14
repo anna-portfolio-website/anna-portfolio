@@ -20,6 +20,8 @@ export type ProjectSummary = {
   description?: string;
   cover?: SanityImage;
   coverVideoUrl?: string;
+  /** Small version of the cover video for the home menu tiles. */
+  coverVideoPreviewUrl?: string;
 };
 
 export type Project = ProjectSummary & { seoDescription?: string; blocks: ProjectBlock[] };
