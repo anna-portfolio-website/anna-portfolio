@@ -1,8 +1,6 @@
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
-const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
+import DynamicImage from 'next/image';
+import DynamicVideo from '@/components/videoPlayer';
+import LoopVideo from '@/components/loopVideo';
 
 import CoverImage from '@/components/coverImage'
 
@@ -31,7 +29,7 @@ export default function NewNew() {
         <DynamicImage src="/n_NEW/n_NEW_fonts_colors.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[3.55] bg-neutral-900">
-        <DynamicImage src="/n_NEW/n_NEW_marquee.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/n_NEW/n_NEW_marquee.mp4" label="Copy of the copy of the copy" />
       </div>
       <div className="w-full aspect-video">
         <DynamicVideo url="https://player.vimeo.com/video/415136125" placeholder='' />
@@ -62,7 +60,7 @@ export default function NewNew() {
         <DynamicImage src="/n_NEW/n_NEW_new_r_wallets_02.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[2.56] bg-neutral-900">
-        <DynamicImage src="/n_NEW/n_NEW_new_r_wallets_03.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/n_NEW/n_NEW_new_r_wallets_03.mp4" label="Copy of the copy of the copy" />
       </div>
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
         <DynamicImage src="/n_NEW/n_NEW_new_r_wallets_04.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
@@ -74,7 +72,7 @@ export default function NewNew() {
         <DynamicImage src="/n_NEW/n_NEW_new_r_wallets_06.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[2.56] bg-neutral-900">
-        <DynamicImage src="/n_NEW/n_NEW_new_r_wallets_07.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/n_NEW/n_NEW_new_r_wallets_07.mp4" label="Copy of the copy of the copy" />
       </div>
       <div className="w-full aspect-video">
         <DynamicVideo url="https://player.vimeo.com/video/417584707" placeholder='' />
@@ -96,7 +94,7 @@ export default function NewNew() {
         <DynamicImage src="/n_NEW/n_NEW_new_sex_wallets_02.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[2.56] bg-neutral-900">
-        <DynamicImage src="/n_NEW/n_NEW_new_sex_wallets_03.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/n_NEW/n_NEW_new_sex_wallets_03.mp4" label="Copy of the copy of the copy" />
       </div>
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
         <DynamicImage src="/n_NEW/n_NEW_new_sex_wallets_04.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
@@ -111,7 +109,7 @@ export default function NewNew() {
         <DynamicImage src="/n_NEW/n_NEW_new_sex_wallets_06.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[2.56] bg-neutral-900">
-        <DynamicImage src="/n_NEW/n_NEW_new_sex_wallets_07.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/n_NEW/n_NEW_new_sex_wallets_07.mp4" label="Copy of the copy of the copy" />
       </div>
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
         <DynamicImage src="/n_NEW/n_NEW_new_sex_wallets_08.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
@@ -129,7 +127,7 @@ export default function NewNew() {
         <DynamicImage src="/n_NEW/n_NEW_new_sex_wallets_12.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[3.84] bg-neutral-900">
-        <DynamicImage src="/n_NEW/n_NEW_thanks.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/n_NEW/n_NEW_thanks.mp4" label="Copy of the copy of the copy" />
       </div>
 
 

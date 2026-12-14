@@ -1,8 +1,5 @@
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
-const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
+import DynamicImage from 'next/image';
+import DynamicVideo from '@/components/videoPlayer';
 
 import CoverImage from '@/components/coverImage'
 

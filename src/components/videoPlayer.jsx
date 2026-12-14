@@ -1,34 +1,24 @@
 'use client';
 
-import ReactPlayer  from 'react-player';
 import { useState } from 'react';
 import Image from 'next/image';
-import { delay } from 'framer-motion';
 
+/** Vimeo embed in background mode: autoplay, muted, looped, no controls. */
 export default function VideoPlayer({ url, placeholder }) {
-
     const [isVideoLoaded, setIsVideoLoaded] = useState(false);
-
-    const handleVideoReady = () => {
-        setIsVideoLoaded(true);
-      };
+    const src = `${url}${url.includes('?') ? '&' : '?'}background=1&autoplay=1&loop=1&muted=1&dnt=1`;
 
     return (
         <>
-            {!isVideoLoaded &&
-                (placeholder &&
-                    <Image src={placeholder} alt='' fill={true} className='object-cover overflow-hidden' />
-                )
+            {!isVideoLoaded && placeholder &&
+                <Image src={placeholder} alt='' fill={true} className='object-cover overflow-hidden' />
             }
-            <ReactPlayer
-                url={url}
-                playing={true}
-                loop={true}
-                muted={true}
-                onReady={handleVideoReady}
-                width='100%'
-                height='100%'
-                style={{ display: isVideoLoaded ? 'block' : 'none' }}
+            <iframe
+                src={src}
+                onLoad={() => setIsVideoLoaded(true)}
+                allow="autoplay; fullscreen; picture-in-picture"
+                title="Project video"
+                className="block h-full w-full border-0"
             />
         </>
     )

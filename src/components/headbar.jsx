@@ -3,40 +3,29 @@
 /* Next */
 import { usePathname } from 'next/navigation';
 import { useData } from '../context/dataProvider';
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import path from 'path';
 
 export default function HeadBar() {
 
     /* Router */
     const pathname = usePathname();
-    const [ currentProject, setCurrentProject ] = useState(null); //projectList[i].name
-    const [ descript, setDescript ] = useState(null); //projectList[i].description
-    const [ role, setRole ] = useState(null);
+    const { projectList } = useData();
 
-    const { 
-        projectList
-    } = useData();
-
-    /* Update currentProject on pathname change */
-    useEffect(() => {
-        const localCurrentProject = projectList.find(project => pathname.includes(project.id));
-        setCurrentProject(localCurrentProject ? localCurrentProject.name : null);
-        setRole(localCurrentProject ? localCurrentProject.role : null);
-        setDescript(localCurrentProject ? localCurrentProject.description : null);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [pathname]);
+    /* Project for the current route (if any) */
+    const project = projectList.find(p => pathname.includes(p.id));
+    const currentProject = project ? project.name : null;
+    const role = project ? project.role : null;
+    const descript = project ? project.description : null;
 
     return (
-        <div className={`fixed bg-opacity-20 flex justify-between top-0 left-0 pt-4 px-6 z-40 ${ pathname === '/' ? 'pb-0' : 'pb-4 bg-black backdrop-blur w-full'}`}>
+        <div className={`fixed flex justify-between top-0 left-0 pt-4 px-6 z-40 ${ pathname === '/' ? 'pb-0' : 'pb-4 bg-black/20 backdrop-blur-sm w-full'}`}>
             {/* Title */}
             <Link href="/" className=''>
                 <span className='flex gap-2'>
-                    <h1 className={`text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow ${pathname === '/' ? 'block':'hidden'}`}>Anna Pazyuk</h1>
-                    <h2 className='text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow'>{currentProject}</h2>
+                    <h1 className={`text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow-sm ${pathname === '/' ? 'block':'hidden'}`}>Anna Pazyuk</h1>
+                    <h2 className='text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow-sm'>{currentProject}</h2>
                 </span>
-                <p className='text-sm sm:text-sm mt-0 tracking-wide whitespace-nowrap drop-shadow'>
+                <p className='text-sm sm:text-sm mt-0 tracking-wide whitespace-nowrap drop-shadow-sm'>
                     {role ? role + ' for ' + descript : 'Brand Designer & Art Director'}
                 </p>
             </Link>

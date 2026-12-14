@@ -1,8 +1,6 @@
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
-const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
+import DynamicImage from 'next/image';
+import DynamicVideo from '@/components/videoPlayer';
+import LoopVideo from '@/components/loopVideo';
 
 import CoverImage from '@/components/coverImage'
 
@@ -122,13 +120,7 @@ export default function Unlimint() {
             People are the main resource of the company, they are curious, smart, agile, ambitious — they are Unlimiters. Visual identity of Unlimint HR brand is based on the brand logo and various metaphors of constant update.
          </p>
          <div className="relative w-full aspect-[3.36] bg-neutral-900">
-            <DynamicImage
-               src="/unlimint/unlimint_crew.gif"
-               alt="Unlimit HR Brand Elements"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/unlimint/unlimint_crew.mp4" label="Unlimit HR Brand Elements" />
          </div>
          <div className="relative w-full aspect-video bg-neutral-900">
             <DynamicImage
@@ -191,13 +183,7 @@ export default function Unlimint() {
             <DynamicVideo url="https://player.vimeo.com/video/495506438" placeholder='' />
          </div>
          <div className="relative w-full aspect-[3.83] bg-neutral-900">
-            <DynamicImage
-               src="/unlimint/unlimint_thanks.gif"
-               alt="Ready For Tomorrow Kit"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/unlimint/unlimint_thanks.mp4" label="Ready For Tomorrow Kit" />
          </div>
          <div className='my-6 mx-auto max-w-screen-md'>
             <ul className='flex flex-col gap-0.5'>

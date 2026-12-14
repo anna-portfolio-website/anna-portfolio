@@ -1,8 +1,6 @@
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
-const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
+import DynamicImage from 'next/image';
+import DynamicVideo from '@/components/videoPlayer';
+import LoopVideo from '@/components/loopVideo';
 
 import CoverImage from '@/components/coverImage'
 
@@ -22,13 +20,7 @@ export default function Workaholic() {
             And now we kinda think we need to start from scratch.   
          </p>
          <div className="relative w-full aspect-[2.38] bg-neutral-900">
-            <DynamicImage
-               src="/workaholic/workaholic_copy_of_the_copy.gif"
-               alt="Copy of the copy of the copy"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/workaholic/workaholic_copy_of_the_copy.mp4" label="Copy of the copy of the copy" />
          </div>
          <div className="relative w-full aspect-video bg-neutral-900">
             <DynamicImage
@@ -73,13 +65,7 @@ export default function Workaholic() {
             />
          </div>
          <div className="relative w-full aspect-[2.91] bg-neutral-900">
-            <DynamicImage
-               src="/workaholic/workaholic_stickes_01.gif"
-               alt="Worcaholic Stickerpack"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/workaholic/workaholic_stickes_01.mp4" label="Worcaholic Stickerpack" />
          </div>
          <div className="w-full aspect-video">
             <DynamicVideo url="https://player.vimeo.com/video/386272940" placeholder='' />
@@ -94,13 +80,7 @@ export default function Workaholic() {
             />
          </div>
          <div className="relative w-full aspect-[2.91] bg-neutral-900">
-            <DynamicImage
-               src="/workaholic/workaholic_stickes_02.gif"
-               alt="Worcaholic Stickerpack"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/workaholic/workaholic_stickes_02.mp4" label="Worcaholic Stickerpack" />
          </div>
          <div className="relative w-full aspect-video bg-neutral-900">
             <DynamicImage
@@ -121,13 +101,7 @@ export default function Workaholic() {
             />
          </div>
          <div className="relative w-full aspect-[2.91] bg-neutral-900">
-            <DynamicImage
-               src="/workaholic/workaholic_stickes_03.gif"
-               alt="Worcaholic Stickerpack"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/workaholic/workaholic_stickes_03.mp4" label="Worcaholic Stickerpack" />
          </div>
          <div className="relative w-full aspect-video bg-neutral-900">
             <DynamicImage
@@ -157,13 +131,7 @@ export default function Workaholic() {
             />
          </div>
          <div className="relative w-full aspect-video bg-neutral-900">
-            <DynamicImage
-               src="/workaholic/workaholic_t_shirts.gif"
-               alt="Worcaholic Stickerpack"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/workaholic/workaholic_t_shirts.mp4" label="Worcaholic Stickerpack" />
          </div>
          <div className="relative w-full aspect-video bg-neutral-900">
             <DynamicImage
@@ -193,22 +161,10 @@ export default function Workaholic() {
             />
          </div>
          {/*<div className="relative w-full aspect-video bg-neutral-900">
-            <DynamicImage
-               src="/workaholic/workaholic_phones.gif"
-               alt="Worcaholic Stickerpack"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/workaholic/workaholic_phones.mp4" label="Worcaholic Stickerpack" />
          </div>*/}
          <div className="relative w-full aspect-[4.11] bg-neutral-900">
-            <DynamicImage
-               src="/workaholic/workaholic_cup.gif"
-               alt="Worcaholic Stickerpack"
-               fill
-               priority={true}
-               sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-            />
+            <LoopVideo src="/workaholic/workaholic_cup.mp4" label="Worcaholic Stickerpack" />
          </div>
          <div className='my-6 sm:my-12 mx-auto max-w-screen-md'>
             <ul className='flex flex-col gap-0.5'>

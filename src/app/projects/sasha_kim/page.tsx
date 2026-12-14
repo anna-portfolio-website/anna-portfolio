@@ -1,8 +1,5 @@
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
-const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
+import DynamicImage from 'next/image';
+import LoopVideo from '@/components/loopVideo';
 
 import CoverImage from '@/components/coverImage'
 
@@ -22,7 +19,7 @@ export default function SashaKim() {
       </div>
 
       <div className="relative w-full aspect-[1.77] bg-neutral-900">
-        <DynamicImage src="/sasha_kim/sasha_kim_logo.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/sasha_kim/sasha_kim_logo.mp4" label="Copy of the copy of the copy" />
       </div>
 
       <p className='my-12 mx-auto max-w-screen-md'>
@@ -71,7 +68,7 @@ export default function SashaKim() {
       </div>
 
       <div className="relative w-full aspect-[2] bg-neutral-900">
-        <DynamicImage src="/sasha_kim/sasha_kim_shopper.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/sasha_kim/sasha_kim_shopper.mp4" label="Copy of the copy of the copy" />
       </div>
 
       <div className="relative w-full aspect-[1.77] bg-neutral-900">
@@ -156,7 +153,7 @@ export default function SashaKim() {
       </div>
 
       <div className="relative w-full aspect-[4.26] bg-neutral-900">
-        <DynamicImage src="/sasha_kim/sasha_kim_thanks.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/sasha_kim/sasha_kim_thanks.mp4" label="Copy of the copy of the copy" />
       </div>
 
       <div className='my-6 sm:my-12 mx-auto max-w-screen-md'>

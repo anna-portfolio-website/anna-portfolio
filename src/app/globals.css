@@ -1,6 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Suisse Screen", Helvetica, Arial, sans-serif;
+}
+
+/* Tailwind v4 dropped pointer cursor on buttons; keep v3 behaviour. */
+@layer base {
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
 
 @font-face {
   font-family: 'Suisse Screen';

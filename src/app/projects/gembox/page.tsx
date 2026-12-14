@@ -1,8 +1,5 @@
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
-const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
+import DynamicImage from 'next/image';
+import LoopVideo from '@/components/loopVideo';
 
 import CoverImage from '@/components/coverImage'
 
@@ -26,13 +23,7 @@ export default function Gembox() {
         />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
-        <DynamicImage
-          src="/gembox/gembox_search.gif"
-          alt="Search Line"
-          fill
-          priority={true}
-          sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-        />
+        <LoopVideo src="/gembox/gembox_search.mp4" label="Search Line" />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
         <DynamicImage
@@ -53,13 +44,7 @@ export default function Gembox() {
         />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
-        <DynamicImage
-          src="/gembox/gembox_discovering.gif"
-          alt="Gembox Discovery"
-          fill
-          priority={true}
-          sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-        />
+        <LoopVideo src="/gembox/gembox_discovering.mp4" label="Gembox Discovery" />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
         <DynamicImage
@@ -80,13 +65,7 @@ export default function Gembox() {
         />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
-        <DynamicImage
-          src="/gembox/gembox_merch.gif"
-          alt="Gembox Merchandise"
-          fill
-          priority={true}
-          sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-        />
+        <LoopVideo src="/gembox/gembox_merch.mp4" label="Gembox Merchandise" />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
         <DynamicImage
@@ -134,22 +113,10 @@ export default function Gembox() {
         />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
-        <DynamicImage
-          src="/gembox/gembox_tags_02.gif"
-          alt="Gembox Tags"
-          fill
-          priority={true}
-          sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-        />
+        <LoopVideo src="/gembox/gembox_tags_02.mp4" label="Gembox Tags" />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
-        <DynamicImage
-          src="/gembox/gembox_shopping_bag.gif"
-          alt="Gembox Shopping Bag"
-          fill
-          priority={true}
-          sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-        />
+        <LoopVideo src="/gembox/gembox_shopping_bag.mp4" label="Gembox Shopping Bag" />
       </div>
       <div className="relative w-full aspect-[1.75] bg-neutral-900">
         <DynamicImage
@@ -197,13 +164,7 @@ export default function Gembox() {
         />
       </div>
       <div className="relative w-full aspect-[3.04] bg-neutral-900">
-        <DynamicImage
-          src="/gembox/gembox_thanks.gif"
-          alt="Thank you"
-          fill
-          priority={true}
-          sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px,"
-        />
+        <LoopVideo src="/gembox/gembox_thanks.mp4" label="Thank you" />
       </div>
       <div className='my-6 sm:my-12 mx-auto max-w-screen-md'>
         <ul className='flex flex-col gap-0.5'>

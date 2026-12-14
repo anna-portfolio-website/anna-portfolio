@@ -1,8 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
+import DynamicImage from 'next/image';
 //const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
 
 //import CoverImage from '@/components/coverImage'

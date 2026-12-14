@@ -1,8 +1,5 @@
-import dynamic from 'next/dynamic';
-
-import { Suspense } from 'react';
-const DynamicImage = dynamic(() => import('next/image'), { ssr: false });
-const DynamicVideo = dynamic(() => import('@/components/videoPlayer'), { ssr: false });
+import DynamicImage from 'next/image';
+import LoopVideo from '@/components/loopVideo';
 
 import CoverImage from '@/components/coverImage'
 
@@ -20,7 +17,7 @@ export default function A4award() {
         <DynamicImage src="/a4_award/a4_award_logo.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       {/*   <div className="relative w-full aspect-[1.6] bg-neutral-900">
-        <DynamicImage src="/a4_award/a4_award_film.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/a4_award/a4_award_film.mp4" label="Copy of the copy of the copy" />
             </div>
       */}
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
@@ -45,7 +42,7 @@ export default function A4award() {
         <DynamicImage src="/a4_award/a4_award_posters_03.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
-        <DynamicImage src="/a4_award/a4_award_logo_ani.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/a4_award/a4_award_logo_ani.mp4" label="Copy of the copy of the copy" />
       </div>
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
         <DynamicImage src="/a4_award/a4_award_posters_04.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
@@ -54,7 +51,7 @@ export default function A4award() {
         <DynamicImage src="/a4_award/a4_award_posters_05.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
       </div>
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
-        <DynamicImage src="/a4_award/a4_award_vk.gif" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
+        <LoopVideo src="/a4_award/a4_award_vk.mp4" label="Copy of the copy of the copy" />
       </div>
       <div className="relative w-full aspect-[1.6] bg-neutral-900">
         <DynamicImage src="/a4_award/a4_award_merch_01.jpg" alt="Copy of the copy of the copy" fill priority={true} sizes="(max-width: 1400px) 100vw, 1400px, (max-width: 1920px) 100vw, 1920px," />
