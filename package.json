@@ -26,6 +26,7 @@
     "eslint-config-next": "^16.5.1",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0"
+    "typescript": "~6.0",
+    "wrangler": "^4.173.1"
   }
 }
