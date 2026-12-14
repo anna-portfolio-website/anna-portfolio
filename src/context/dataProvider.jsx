@@ -5,7 +5,7 @@ import lloydsAlgorithm from "../algorithms/lloyds-algorithm";
 import calculateAverageDistance from "../algorithms/calculate-average-distance";
 
 // DataContext.js
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState } from 'react';
 
 const DataContext = createContext();
 
@@ -42,9 +42,6 @@ const toMenuList = (projects) => [
     const [coordsList, setCoordsList] = useState([]);
     const [coverSize, setCoverSize] = useState(0);
 
-    useEffect(() => {
-      updateCoords(0, 0);
-    }, []);
   
     function updateCoords(width, height) {
       const n = projectList.length;

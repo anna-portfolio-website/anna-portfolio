@@ -8,7 +8,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 /* Framer Motion */
-import { useAnimate, motion } from "framer-motion"
+import { useAnimate, useReducedMotion, motion } from "framer-motion"
 /* Components */
 import CoverImage from './coverImage';
 
@@ -25,53 +25,53 @@ function MenuItem({
     } = useData();
 
     const [scope, animate] = useAnimate() //animate menu item
+    const reduceMotion = useReducedMotion();
+    const duration = reduceMotion ? 0 : 0.4;
 
     // Chaos-mode tile box. Coordinates are in 1/20 px units (see lloydsAlgorithm call in dataProvider.jsx).
     // Clamp so the tile stays inside the menu area instead of running off the right/bottom edge.
     const tileWidth = coverSize * 20 * 1.25;
     const tileHeight = tileWidth * 0.75;
     const clamp = (v, max) => Math.max(0, Math.min(v, Math.max(0, max)));
+    // Position with transforms (x/y) so moving tiles doesn't trigger layout; only the size morphs.
     const chaosBox = {
-        left: `${clamp(coord[0] * 20 - coverSize * 20 / 2, menuSize.width - tileWidth)}px`,
-        top: `${clamp(coord[1] * 20 - coverSize * 20 / 2, menuSize.height - tileHeight)}px`,
-        width: `${tileWidth}px`,
-        height: `${tileHeight}px`,
+        x: clamp(coord[0] * 20 - coverSize * 20 / 2, menuSize.width - tileWidth),
+        y: clamp(coord[1] * 20 - coverSize * 20 / 2, menuSize.height - tileHeight),
+        width: tileWidth,
+        height: tileHeight,
     };
+    const listBox = { x: 0, y: i * 32 + 8, width: menuSize.width, height: 22 };
     
     {/* animate menu item */}
     useEffect(() => {
         if (scope.current) {
             if (menuIsChaotic) {
                 animate([
-                    [scope.current, chaosBox, { duration: 0.4 }],
-                    [".project_header", { paddingLeft: '4px', top : '4px' , opacity: 0 }, { duration: 0.4, at: 0 }],
+                    [scope.current, chaosBox, { duration }],
+                    [".project_header", { paddingLeft: '4px', top : '4px' , opacity: 0 }, { duration, at: 0 }],
                     [".about_header", { opacity: 0 , paddingLeft: '4px', top : '4px' }, { duration: 0, at: 0 }],
                 ])
             }
             else {
                 animate([
-                    [scope.current, { height: '22px', width:`${menuSize.width}px`, left: '0', top: `${(i * 32) + 8}px` }, { duration: 0.4, at: 0 }],
-                    [".project_header", { paddingLeft: '40px' , top: '2px', opacity: 1 }, { duration: 0.4, at: 0 }],
-                    [".about_header", { opacity: 1 , paddingLeft: '40px', top : '1px' }, { duration: 0, at: 0.5 }],
+                    [scope.current, listBox, { duration, at: 0 }],
+                    [".project_header", { paddingLeft: '40px' , top: '2px', opacity: 1 }, { duration, at: 0 }],
+                    [".about_header", { opacity: 1 , paddingLeft: '40px', top : '1px' }, { duration: 0, at: duration ? 0.5 : 0 }],
                 ])
             }
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [menuIsChaotic, coord, menuSize.width, menuSize.height]);
+    }, [menuIsChaotic, coord, menuSize.width, menuSize.height, reduceMotion]);
 
     return (
         <motion.div
             id={project.id}
             ref={scope}
-            className={`flex absolute text-sm sm:text-base z-0 transition-transform duration-300 hover:z-10 hover:scale-105 ${menuIsChaotic ? 'origin-center' : 'origin-left'}`}
+            style={{ left: 0, top: 0 }}
+            className={`flex absolute text-sm sm:text-base z-0 transition-[scale] duration-300 hover:z-10 motion-safe:hover:scale-105 ${menuIsChaotic ? 'origin-center' : 'origin-left'}`}
             //set the origianl position to avoid jiggin on load
             initial={
-                menuIsChaotic ? chaosBox : {
-                    height: '22px',
-                    width: `${menuSize.width}px`,
-                    left: '0',
-                    top: `${(i * 32) + 8}px`
-                }
+                menuIsChaotic ? chaosBox : listBox
             }
         >
             {/* work project */}
@@ -114,7 +114,7 @@ function MenuItem({
                     </div>
                     <motion.div
                         className='absolute h-full aspect-video left-0'
-                        animate={{ rotate: 360 }}
+                        animate={reduceMotion ? undefined : { rotate: 360 }}
                         transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
                     >
                         <Image src="/eat-design-sleep-repeat.svg" alt="" fill={true} className='object-fill' />
@@ -240,7 +240,19 @@ export default function Menu() {
                             coverSize={coverSize}
                         />
                     ))
-                    : <span className='absolute text-xs'>loading...</span>}
+                    : (
+                        // Server-rendered before the layout is measured: real links for crawlers and no-JS
+                        // visitors, kept invisible so the tiles don't flash a list on load.
+                        <nav aria-label="Projects" className='opacity-0'>
+                            <ul>
+                                {projectList.map((project) => (
+                                    <li key={project.id}>
+                                        <Link href={project.id === 'about' ? '/about/' : `/projects/${project.id}/`}>{project.name}</Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    )}
             </div>
         </>
     );
