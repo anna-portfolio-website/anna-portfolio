@@ -4,7 +4,7 @@ import HeadBar from '../components/headbar.jsx'
 import Socials from '../components/socials.jsx'
 
 import { DataProvider } from '@/context/dataProvider';
-import { getProjects, getSiteSettings } from '@/sanity/queries';
+import { getMenuProjects, getProjects, getSiteSettings } from '@/sanity/queries';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [projects, settings] = await Promise.all([getProjects(), getSiteSettings()]);
+  const [menuProjects, allProjects, settings] = await Promise.all([getMenuProjects(), getProjects(), getSiteSettings()]);
 
   return (
     <html lang="en" className='bg-black h-full'>
@@ -20,7 +20,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className="flex max-w-screen-2xl relative mx-auto h-full bg-neutral-950 text-white overflow-hidden">
-        <DataProvider projects={projects}>
+        <DataProvider projects={menuProjects} allProjects={allProjects}>
           <HeadBar name={settings?.name ?? "Anna Pazyuk"} tagline={settings?.tagline ?? ""} />
           <Socials links={settings?.links ?? []} />
           {children}

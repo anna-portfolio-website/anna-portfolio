@@ -10,10 +10,10 @@ export default function HeadBar({ name, tagline }) {
 
     /* Router */
     const pathname = usePathname();
-    const { projectList } = useData();
+    const { allProjectList } = useData();
 
     /* Project for the current route (if any) */
-    const project = projectList.find(p => pathname.includes(p.id));
+    const project = allProjectList.find(p => pathname.includes(p.id));
     const currentProject = project ? project.name : null;
     const role = project ? project.role : null;
     const descript = project ? project.description : null;

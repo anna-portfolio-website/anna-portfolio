@@ -15,7 +15,6 @@ export const project = defineType({
       description: 'Shown in the header as "<role> for <description>".',
     }),
     defineField({ name: "seoDescription", title: "Search engine description", type: "text", rows: 2 }),
-    defineField({ name: "order", title: "Menu order", type: "number", description: "Lower comes first." }),
     defineField({
       name: "cover",
       title: "Cover (still image)",
@@ -36,6 +35,5 @@ export const project = defineType({
       ],
     }),
   ],
-  orderings: [{ title: "Menu order", name: "order", by: [{ field: "order", direction: "asc" }] }],
   preview: { select: { title: "title", subtitle: "description", media: "cover" } },
 });

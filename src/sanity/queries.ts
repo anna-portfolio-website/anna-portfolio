@@ -5,8 +5,16 @@ const IMAGE = `{..., asset->{_id, url, metadata{dimensions, lqip}}}`;
 
 const SUMMARY = `title, "slug": slug.current, role, description, cover${IMAGE}, "coverVideoUrl": coverVideo.asset->url`;
 
+/** All projects (every one gets a page). */
 export const getProjects = () =>
-  client.fetch<ProjectSummary[]>(`*[_type == "project" && defined(slug.current)] | order(order asc) {${SUMMARY}}`);
+  client.fetch<ProjectSummary[]>(`*[_type == "project" && defined(slug.current)] | order(title asc) {${SUMMARY}}`);
+
+/** Projects in the Menu document, in its order. */
+export const getMenuProjects = async () => {
+  const items = await client.fetch<(ProjectSummary | null)[] | null>(`*[_id == "menu"][0].projects[]->{${SUMMARY}}`);
+  // Drop dangling references (deleted/unpublished projects) and projects without a slug.
+  return (items ?? []).filter((p): p is ProjectSummary => Boolean(p?.slug));
+};
 
 export const getProject = (slug: string) =>
   client.fetch<Project | null>(

@@ -25,10 +25,12 @@ const toMenuList = (projects) => [
   })),
 ];
 
-  /** @param {{ projects?: import("@/sanity/types").ProjectSummary[], children: import("react").ReactNode }} props */
-  export function DataProvider({ projects = [], children }) {
+  /** @param {{ projects?: import("@/sanity/types").ProjectSummary[], allProjects?: import("@/sanity/types").ProjectSummary[], children: import("react").ReactNode }} props */
+  export function DataProvider({ projects = [], allProjects = [], children }) {
 
     const [projectList, setProjectList] = useState(() => toMenuList(projects));
+    // Every project (incl. ones hidden from the menu) — used by the header to title the current page.
+    const [allProjectList] = useState(() => toMenuList(allProjects));
     //const [currentProject, setCurrentProject] = useState(null); //Moved to headbar.jsx
 
     /* default menuIsChaotic is flase and userPreferMenuChaotic is true */
@@ -60,6 +62,7 @@ const toMenuList = (projects) => [
   
     const contextValue = {
       projectList, setProjectList,
+      allProjectList,
       menuIsChaotic, toggleMenuIsChaotic, setMenuIsChaotic,
       userPreferMenuChaotic, setUserPreferMenuChaotic,
       //currentProject, setCurrentProject, Moved to headbar.jsx
