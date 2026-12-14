@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useData } from '../context/dataProvider';
 import Link from 'next/link';
 
-export default function HeadBar() {
+/** @param {{ name: string, tagline: string }} props */
+export default function HeadBar({ name, tagline }) {
 
     /* Router */
     const pathname = usePathname();
@@ -22,11 +23,11 @@ export default function HeadBar() {
             {/* Title */}
             <Link href="/" className=''>
                 <span className='flex gap-2'>
-                    <h1 className={`text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow-sm ${pathname === '/' ? 'block':'hidden'}`}>Anna Pazyuk</h1>
+                    <h1 className={`text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow-sm ${pathname === '/' ? 'block':'hidden'}`}>{name}</h1>
                     <h2 className='text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow-sm'>{currentProject}</h2>
                 </span>
                 <p className='text-sm sm:text-sm mt-0 tracking-wide whitespace-nowrap drop-shadow-sm'>
-                    {role ? role + ' for ' + descript : 'Brand Designer & Art Director'}
+                    {role ? role + ' for ' + descript : tagline}
                 </p>
             </Link>
             {/* Close [return on main page] button. Shows only not on main page. */}

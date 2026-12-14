@@ -9,24 +9,26 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const DataContext = createContext();
 
-const initialProjectList = 
-  [
-    {name: "About", id: "about", type: "personal", role: ''},
-    /* * */
-    {name: "A4 Award", id: "a4_award", type: "project", role: "Graphic Design", description: "Branding for short-film award"},
-    {name: "Builders on the Block", id: "builders", type: "project", role: "Art Direction", description: "Branding for a crypro online magazine"},
-    {name: "Gembox", id: "gembox", type: "project",  role: "Graphic Design", description: "Branding for an online accessories store"},
-    {name: "Gravity Mall", id: "gravity_mall", type: "project",  role: "Graphic Design", description: "Branding for a shopping mall"},
-    {name: "New Wallet", id: "n_NEW", type: "project", role: "Graphic Design", description: "Branding for local accessories brand"},
-    {name: "Sasha Kim", id: "sasha_kim", type: "project", role: "Graphic Design", description: "Branding for a luxury dress brand"},
-    {name: "Workaholic", id: "workaholic", type: "project", role: "Graphic Design", description: "Cold brew coffee packaging"},
-    {name: "Unlimint", id: "unlimint", type: "project", role: "Graphic Design", description: "Brand platform for global fintech company"},
-    /* * */
-  ];
+const ABOUT_ITEM = { name: "About", id: "about", type: "personal", role: "" };
 
-  export function DataProvider({ children }) {
+/** Menu entries: the About tile first, then projects from Sanity (already sorted). */
+const toMenuList = (projects) => [
+  ABOUT_ITEM,
+  ...projects.map((p) => ({
+    name: p.title,
+    id: p.slug,
+    type: "project",
+    role: p.role ?? "",
+    description: p.description ?? "",
+    cover: p.cover,
+    coverVideoUrl: p.coverVideoUrl,
+  })),
+];
 
-    const [projectList, setProjectList] = useState(initialProjectList);
+  /** @param {{ projects?: import("@/sanity/types").ProjectSummary[], children: import("react").ReactNode }} props */
+  export function DataProvider({ projects = [], children }) {
+
+    const [projectList, setProjectList] = useState(() => toMenuList(projects));
     //const [currentProject, setCurrentProject] = useState(null); //Moved to headbar.jsx
 
     /* default menuIsChaotic is flase and userPreferMenuChaotic is true */
@@ -42,7 +44,7 @@ const initialProjectList =
     }, []);
   
     function updateCoords(width, height) {
-      const n = initialProjectList.length;
+      const n = projectList.length;
       //console.log(width, height);
       /* [size x, size y, numDots, amount of passes] */
       const newCoords = lloydsAlgorithm(width / 20, height / 20, n, 2);

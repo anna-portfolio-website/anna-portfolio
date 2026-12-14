@@ -1,8 +1,3 @@
-export const metadata = {
-  title: 'Anna Pazyuk',
-  description: 'A brand designer and art-director currently based in Istanbul',
-}
-
 import Menu from '@/components/menu'
 
 export default function Home() {

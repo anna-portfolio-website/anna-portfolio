@@ -78,9 +78,9 @@ function MenuItem({
             {project.type === 'project' &&
                 <>
                     <div className='h-full aspect-4/3 rounded-sm overflow-hidden box-content shadow-lg'>
-                        <CoverImage id={project.id} />
+                        <CoverImage project={project} />
                     </div>
-                    <Link href={`projects/${project.id}`} className='absolute w-full h-full z-10 top-0 left-0' />
+                    <Link href={`/projects/${project.id}/`} className='absolute w-full h-full z-10 top-0 left-0' />
                     <div className='project_header absolute w-full flex flex-1'
                         style={{ top: 0, paddingLeft: '40px' }}
                     >
@@ -119,7 +119,7 @@ function MenuItem({
                     >
                         <Image src="/eat-design-sleep-repeat.svg" alt="About Me" fill={true} className='object-fill' />
                     </motion.div>
-                    <Link href={'/about'} className='absolute w-full h-full z-10 top-0 left-0' />
+                    <Link href={"/about/"} className='absolute w-full h-full z-10 top-0 left-0' />
                     <div className='about_header absolute w-full flex flex-1'
                         style={{ top: 0, paddingLeft: '40px' }}
                     >

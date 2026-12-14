@@ -1,19 +1,28 @@
+import type { Metadata } from "next";
 import './globals.css'
 import HeadBar from '../components/headbar.jsx'
 import Socials from '../components/socials.jsx'
 
 import { DataProvider } from '@/context/dataProvider';
+import { getProjects, getSiteSettings } from '@/sanity/queries';
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return { title: settings?.name ?? "Anna Pazyuk", description: settings?.seoDescription };
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [projects, settings] = await Promise.all([getProjects(), getSiteSettings()]);
+
   return (
     <html lang="en" className='bg-black h-full'>
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className="flex max-w-screen-2xl relative mx-auto h-full bg-neutral-950 text-white overflow-hidden">
-        <DataProvider>
-          <HeadBar />
-          <Socials />
+        <DataProvider projects={projects}>
+          <HeadBar name={settings?.name ?? "Anna Pazyuk"} tagline={settings?.tagline ?? ""} />
+          <Socials links={settings?.links ?? []} />
           {children}
         </DataProvider>
       </body>
