@@ -27,7 +27,7 @@ export default function HeadBar({ name, tagline }) {
                     <h2 className='text-2xl sm:text-4xl font-bold whitespace-nowrap drop-shadow-sm'>{currentProject}</h2>
                 </span>
                 <p className='text-sm sm:text-sm mt-0 tracking-wide whitespace-nowrap drop-shadow-sm'>
-                    {role ? role + ' for ' + descript : tagline}
+                    {project ? [role, descript].filter(Boolean).join(' · ') : tagline}
                 </p>
             </Link>
             {/* Close [return on main page] button. Shows only not on main page. */}
