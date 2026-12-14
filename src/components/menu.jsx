@@ -25,20 +25,25 @@ function MenuItem({
     } = useData();
 
     const [scope, animate] = useAnimate() //animate menu item
+
+    // Chaos-mode tile box. Coordinates are in 1/20 px units (see lloydsAlgorithm call in dataProvider.jsx).
+    // Clamp so the tile stays inside the menu area instead of running off the right/bottom edge.
+    const tileWidth = coverSize * 20 * 1.25;
+    const tileHeight = tileWidth * 0.75;
+    const clamp = (v, max) => Math.max(0, Math.min(v, Math.max(0, max)));
+    const chaosBox = {
+        left: `${clamp(coord[0] * 20 - coverSize * 20 / 2, menuSize.width - tileWidth)}px`,
+        top: `${clamp(coord[1] * 20 - coverSize * 20 / 2, menuSize.height - tileHeight)}px`,
+        width: `${tileWidth}px`,
+        height: `${tileHeight}px`,
+    };
     
     {/* animate menu item */}
     useEffect(() => {
         if (scope.current) {
             if (menuIsChaotic) {
                 animate([
-                    [scope.current, {
-                        //20 is scale factor in lloyds algorithm call in dataProvider.jsx
-                        left: `${(coord[0] * 20 - coverSize * 20 / 2)}px`,
-                        top: `${(coord[1] * 20 - coverSize * 20 / 2)}px`,
-                        width: `${coverSize * 20 * 1.25}px`,
-                        height: `${coverSize * 20 * 1.25 * 0.75}px` //0.5625
-                    }, { duration: 0.4 }
-                    ],
+                    [scope.current, chaosBox, { duration: 0.4 }],
                     [".project_header", { paddingLeft: '4px', top : '4px' , opacity: 0 }, { duration: 0.4, at: 0 }],
                     [".about_header", { opacity: 0 , paddingLeft: '4px', top : '4px' }, { duration: 0, at: 0 }],
                 ])
@@ -52,7 +57,7 @@ function MenuItem({
             }
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [menuIsChaotic, coord]);
+    }, [menuIsChaotic, coord, menuSize.width, menuSize.height]);
 
     return (
         <motion.div
@@ -61,12 +66,7 @@ function MenuItem({
             className={`flex absolute text-sm sm:text-base z-0 transition-transform duration-300 hover:z-10 hover:scale-105 ${menuIsChaotic ? 'origin-center' : 'origin-left'}`}
             //set the origianl position to avoid jiggin on load
             initial={
-                menuIsChaotic ? {
-                    height: `${coverSize * 20 * 1.5 * 0.5625}px`,
-                    width: `${coverSize * 20 * 1.5}px`,
-                    left: `${(coord[0] * 20 - coverSize * 20 / 2)}px`,
-                    top: `${(coord[1] * 20 - coverSize * 20 / 2)}px`,
-                } : {
+                menuIsChaotic ? chaosBox : {
                     height: '22px',
                     width: `${menuSize.width}px`,
                     left: '0',

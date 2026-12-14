@@ -2,8 +2,8 @@ import Menu from '@/components/menu'
 
 export default function Home() {
   return (
-    <div className='flex flex-1 mt-[5.5rem] m-6 relative'>
+    <main className='flex flex-1 mt-[5.5rem] m-6 mb-36 relative'>
       <Menu />
-    </div>
+    </main>
   )
 }

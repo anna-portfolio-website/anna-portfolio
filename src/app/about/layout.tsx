@@ -1,8 +1,13 @@
-export default function AboutLayout({ children }: { children: React.ReactNode }) {
+import Socials from "@/components/socials";
+import { getSiteSettings } from "@/sanity/queries";
 
+/** Scrolling page shell for project pages and About (body itself doesn't scroll). */
+export default async function PageLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSiteSettings();
   return (
-    <div className={`flex-1 pb-8 text max-w-screen-2xl overflow-scroll delay-200 transition-all duration-200`}>
+    <main className="flex-1 pb-8 max-w-screen-2xl overflow-y-auto">
       {children}
-    </div>
-  )
+      <Socials links={settings?.links ?? []} variant="footer" />
+    </main>
+  );
 }

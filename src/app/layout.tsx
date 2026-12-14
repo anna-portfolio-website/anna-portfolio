@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import './globals.css'
 import HeadBar from '../components/headbar.jsx'
-import Socials from '../components/socials.jsx'
+import Socials from '@/components/socials'
 
 import { DataProvider } from '@/context/dataProvider';
 import { getMenuProjects, getProjects, getSiteSettings } from '@/sanity/queries';
