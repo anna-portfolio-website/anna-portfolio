@@ -7,72 +7,55 @@ import { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-/* Framer Motion */
-import { useAnimate, useReducedMotion, motion } from "framer-motion"
 /* Components */
 import CoverImage from './coverImage';
 
 function MenuItem({
-        project, //project data {name, id, type, videoUrl}
-        coord, //array of coordinates of the menu item [width, height]
+        project, //project data {name, id, type, ...}
+        coord, //tile centre from lloydsAlgorithm, in 1/20 px units
         i, //index of the menu item
-        coverSize, //average distance between menu items
-        menuSize,
+        coverSize, //average distance between menu items (1/20 px units)
+        menuSize, //size of the menu area {width, height}
     }) {
 
-    const {
-        menuIsChaotic, //is menu chaotic
-    } = useData();
+    const { menuIsChaotic } = useData();
 
-    const [scope, animate] = useAnimate() //animate menu item
-    const reduceMotion = useReducedMotion();
-    const duration = reduceMotion ? 0 : 0.4;
-
-    // Chaos-mode tile box. Coordinates are in 1/20 px units (see lloydsAlgorithm call in dataProvider.jsx).
-    // Clamp so the tile stays inside the menu area instead of running off the right/bottom edge.
+    // Chaos-mode tile box, clamped so the tile stays inside the menu area.
     const tileWidth = coverSize * 20 * 1.25;
     const tileHeight = tileWidth * 0.75;
     const clamp = (v, max) => Math.max(0, Math.min(v, Math.max(0, max)));
-    // Position with transforms (x/y) so moving tiles doesn't trigger layout; only the size morphs.
-    const chaosBox = {
-        x: clamp(coord[0] * 20 - coverSize * 20 / 2, menuSize.width - tileWidth),
-        y: clamp(coord[1] * 20 - coverSize * 20 / 2, menuSize.height - tileHeight),
-        width: tileWidth,
-        height: tileHeight,
-    };
-    const listBox = { x: 0, y: i * 32 + 8, width: menuSize.width, height: 22 };
-    
-    {/* animate menu item */}
-    useEffect(() => {
-        if (scope.current) {
-            if (menuIsChaotic) {
-                animate([
-                    [scope.current, chaosBox, { duration }],
-                    [".project_header", { paddingLeft: '4px', top : '4px' , opacity: 0 }, { duration, at: 0 }],
-                    [".about_header", { opacity: 0 , paddingLeft: '4px', top : '4px' }, { duration: 0, at: 0 }],
-                ])
-            }
-            else {
-                animate([
-                    [scope.current, listBox, { duration, at: 0 }],
-                    [".project_header", { paddingLeft: '40px' , top: '2px', opacity: 1 }, { duration, at: 0 }],
-                    [".about_header", { opacity: 1 , paddingLeft: '40px', top : '1px' }, { duration: 0, at: duration ? 0.5 : 0 }],
-                ])
-            }
+    const box = menuIsChaotic
+        ? {
+            x: clamp(coord[0] * 20 - coverSize * 20 / 2, menuSize.width - tileWidth),
+            y: clamp(coord[1] * 20 - coverSize * 20 / 2, menuSize.height - tileHeight),
+            width: tileWidth,
+            height: tileHeight,
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [menuIsChaotic, coord, menuSize.width, menuSize.height, reduceMotion]);
+        : { x: 0, y: i * 32 + 8, width: menuSize.width, height: 22 };
+
+    // Plain CSS transitions (position via transform, size morphs); disabled for reduced motion.
+    const ease = 'cubic-bezier(0.25, 0.1, 0.25, 1)';
+    const tileStyle = {
+        left: 0,
+        top: 0,
+        width: box.width,
+        height: box.height,
+        transform: `translate(${box.x}px, ${box.y}px)`,
+        transition: `transform 0.4s ${ease}, width 0.4s ${ease}, height 0.4s ${ease}, scale 0.3s`,
+    };
+    const headerStyle = menuIsChaotic
+        ? { top: 4, paddingLeft: 4, opacity: 0, transition: `top 0.4s ${ease}, padding 0.4s ${ease}, opacity 0.4s ${ease}` }
+        : { top: 2, paddingLeft: 40, opacity: 1, transition: `top 0.4s ${ease}, padding 0.4s ${ease}, opacity 0.4s ${ease}` };
+    // "About" label: hides instantly, reappears once the list has settled.
+    const aboutHeaderStyle = menuIsChaotic
+        ? { top: 4, paddingLeft: 4, opacity: 0 }
+        : { top: 1, paddingLeft: 40, opacity: 1, transition: 'opacity 0s 0.5s' };
 
     return (
-        <motion.div
+        <div
             id={project.id}
-            ref={scope}
-            style={{ left: 0, top: 0 }}
-            className={`flex absolute text-sm sm:text-base z-0 transition-[scale] duration-300 hover:z-10 motion-safe:hover:scale-105 ${menuIsChaotic ? 'origin-center' : 'origin-left'}`}
-            //set the origianl position to avoid jiggin on load
-            initial={
-                menuIsChaotic ? chaosBox : listBox
-            }
+            style={tileStyle}
+            className={`flex absolute text-sm sm:text-base z-0 hover:z-10 motion-safe:hover:scale-105 motion-reduce:transition-none! ${menuIsChaotic ? 'origin-center' : 'origin-left'}`}
         >
             {/* work project */}
             {project.type === 'project' &&
@@ -81,57 +64,31 @@ function MenuItem({
                         <CoverImage project={project} variant="menu" />
                     </div>
                     <Link href={`/projects/${project.id}/`} aria-label={project.name} className='absolute w-full h-full z-10 top-0 left-0' />
-                    <div className='project_header absolute w-full flex flex-1'
-                        style={{ top: 0, paddingLeft: '40px' }}
-                    >
+                    <div className='absolute w-full flex flex-1 motion-reduce:transition-none!' style={headerStyle}>
                         <p className='drop-shadow-sm w-full flex whitespace-nowrap px-2 items-center'>
                             {project.name}
-                            {/*
-                            <div className='mx-2 w-full max-w-lg overflow-hidden'>
-                                <motion.div
-                                    className='mx-2 w-full'
-                                    animate={{ translateX: ['-100%', '100%'] }}
-                                    transition={{
-                                        duration: 30,
-                                        ease: 'linear',
-                                        repeat: Infinity,
-                                        repeatType: 'loop',
-                                    }}
-                                >
-                                    {project.role + " for " + project.description + " ✸ "} {project.role + " for " + project.description + " "}
-                                </motion.div>
-                            </div>
-                                */}
                         </p>
                     </div>
                 </>
             }
-            {/* about page*/}
+            {/* about page */}
             {project.type === 'personal' && project.id === 'about' &&
                 <>
                     <div className='absolute h-full aspect-video left-0'>
                         <Image src="/anya_logo_transparent.svg" alt="" fill={true} className='object-fill scale-75 origin-center' />
                     </div>
-                    <motion.div
-                        className='absolute h-full aspect-video left-0'
-                        animate={reduceMotion ? undefined : { rotate: 360 }}
-                        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-                    >
+                    <div className='absolute h-full aspect-video left-0 animate-[spin_40s_linear_infinite] motion-reduce:animate-none'>
                         <Image src="/eat-design-sleep-repeat.svg" alt="" fill={true} className='object-fill' />
-                    </motion.div>
+                    </div>
                     <Link href={"/about/"} aria-label="About" className='absolute w-full h-full z-10 top-0 left-0' />
-                    <div className='about_header absolute w-full flex flex-1'
-                        style={{ top: 0, paddingLeft: '40px' }}
-                    >
-                        <p className=' drop-shadow-sm w-full absolute whitespace-nowrap px-2'
-                            style={{ top: 0 }}
-                        >
+                    <div className='absolute w-full flex flex-1' style={aboutHeaderStyle}>
+                        <p className='drop-shadow-sm w-full absolute whitespace-nowrap px-2' style={{ top: 0 }}>
                             About
                         </p>
                     </div>
                 </>
             }
-        </motion.div>
+        </div>
     )
 }
 
@@ -156,28 +113,23 @@ export default function Menu() {
         updateCoords, //update the coordinates of the menu items
     } = useData();
 
-    /* Recalculate poisition of the menu items when screen size is changes */
+    /* Lay the tiles out for the menu area's size; again only when that size actually changes. */
     useEffect(() => {
-        function handleResize() {
-            if (menuRef.current) {
-                const width = menuRef.current.offsetWidth;
-                const height = menuRef.current.offsetHeight;
-                setMenuSize({ width, height });
-                updateCoords(width, height);
-            }
-        }
-        handleResize();
-        const resizeObserver = new ResizeObserver(handleResize);
-        //obzerve the screen size changes
-        if (menuRef.current) {
-            resizeObserver.observe(menuRef.current);
-        }
-        return () => {
-            if (menuRef.current) {
-                // eslint-disable-next-line react-hooks/exhaustive-deps
-                resizeObserver.unobserve(menuRef.current);
-            }
+        const el = menuRef.current;
+        if (!el) return;
+        let last = '';
+        const handleResize = () => {
+            const width = el.offsetWidth;
+            const height = el.offsetHeight;
+            const key = `${width}x${height}`;
+            if (key === last) return;
+            last = key;
+            setMenuSize({ width, height });
+            updateCoords(width, height);
         };
+        const resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(el); // fires once immediately
+        return () => resizeObserver.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

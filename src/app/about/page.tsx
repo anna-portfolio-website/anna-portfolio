@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import RichText from "@/components/richText";
 import SanityImage from "@/components/sanityImage";
 import { getAbout, getSiteSettings } from "@/sanity/queries";
+import { pageMetadata } from "@/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [about, settings] = await Promise.all([getAbout(), getSiteSettings()]);
-  return { title: `${settings?.name ?? "Anna Pazyuk"} | About`, description: about?.seoDescription };
+  const name = settings?.name ?? "Anna Pazyuk";
+  return pageMetadata({ title: `${name} | About`, description: about?.seoDescription, path: "/about/", image: about?.avatar, siteName: name });
 }
 
 export default async function About() {

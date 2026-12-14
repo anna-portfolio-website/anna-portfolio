@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import CoverImage from "@/components/coverImage";
 import ProjectBlocks from "@/components/projectBlocks";
 import { getProject, getProjects, getSiteSettings } from "@/sanity/queries";
+import { pageMetadata } from "@/metadata";
 
 export const dynamicParams = false;
 
@@ -14,10 +15,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const [project, settings] = await Promise.all([getProject(slug), getSiteSettings()]);
-  return {
-    title: `${settings?.name ?? "Anna Pazyuk"} | ${project?.title ?? ""}`,
+  const name = settings?.name ?? "Anna Pazyuk";
+  return pageMetadata({
+    title: `${name} | ${project?.title ?? ""}`,
     description: project?.seoDescription ?? project?.description,
-  };
+    path: `/projects/${slug}/`,
+    image: project?.cover,
+    siteName: name,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

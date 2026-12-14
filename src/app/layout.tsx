@@ -4,11 +4,13 @@ import HeadBar from '../components/headbar.jsx'
 import Socials from '@/components/socials'
 
 import { DataProvider } from '@/context/dataProvider';
-import { getMenuProjects, getProjects, getSiteSettings } from '@/sanity/queries';
+import { getAbout, getMenuProjects, getProjects, getSiteSettings } from '@/sanity/queries';
+import { pageMetadata } from '@/metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettings();
-  return { title: settings?.name ?? "Anna Pazyuk", description: settings?.seoDescription };
+  const [settings, about] = await Promise.all([getSiteSettings(), getAbout()]);
+  const name = settings?.name ?? "Anna Pazyuk";
+  return pageMetadata({ title: name, description: settings?.seoDescription, path: "/", image: about?.avatar, siteName: name });
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
