@@ -80,7 +80,7 @@ function MenuItem({
                     <div className='h-full aspect-4/3 rounded-sm overflow-hidden box-content shadow-lg'>
                         <CoverImage project={project} variant="menu" />
                     </div>
-                    <Link href={`/projects/${project.id}/`} className='absolute w-full h-full z-10 top-0 left-0' />
+                    <Link href={`/projects/${project.id}/`} aria-label={project.name} className='absolute w-full h-full z-10 top-0 left-0' />
                     <div className='project_header absolute w-full flex flex-1'
                         style={{ top: 0, paddingLeft: '40px' }}
                     >
@@ -110,16 +110,16 @@ function MenuItem({
             {project.type === 'personal' && project.id === 'about' &&
                 <>
                     <div className='absolute h-full aspect-video left-0'>
-                        <Image src="/anya_logo_transparent.svg" alt="About Me" fill={true} className='object-fill scale-75 origin-center' />
+                        <Image src="/anya_logo_transparent.svg" alt="" fill={true} className='object-fill scale-75 origin-center' />
                     </div>
                     <motion.div
                         className='absolute h-full aspect-video left-0'
                         animate={{ rotate: 360 }}
                         transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
                     >
-                        <Image src="/eat-design-sleep-repeat.svg" alt="About Me" fill={true} className='object-fill' />
+                        <Image src="/eat-design-sleep-repeat.svg" alt="" fill={true} className='object-fill' />
                     </motion.div>
-                    <Link href={"/about/"} className='absolute w-full h-full z-10 top-0 left-0' />
+                    <Link href={"/about/"} aria-label="About" className='absolute w-full h-full z-10 top-0 left-0' />
                     <div className='about_header absolute w-full flex flex-1'
                         style={{ top: 0, paddingLeft: '40px' }}
                     >
@@ -183,8 +183,10 @@ export default function Menu() {
 
     return (
         <>
-            <div className={`fixed flex gap-3 bottom-4 left-6 z-20`}>
+            <div className={`fixed flex gap-5 bottom-4 left-6 z-20`}>
                 {/* Balance/Chaos toggle. Shows only on main page */}<button
+                    className='p-2 -m-2'
+                    aria-label={menuIsChaotic ? 'Show projects as a list' : 'Scatter projects'}
                     onClick={() => {
                         toggleMenuIsChaotic();
                         setUserPreferMenuChaotic(prevState => !prevState);
@@ -212,6 +214,8 @@ export default function Menu() {
                 {/* Refresh button. Shows only on main page when menu is chaoitic */}
                 {menuIsChaotic && (
                     <button
+                        className='p-2 -m-2'
+                        aria-label='Shuffle projects'
                         onClick={() => updateCoords(menuRef.current.offsetWidth, menuRef.current.offsetHeight)}
                     >
                         <svg

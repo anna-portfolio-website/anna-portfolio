@@ -32,14 +32,12 @@ export default function HeadBar({ name, tagline }) {
             </Link>
             {/* Close [return on main page] button. Shows only not on main page. */}
             {pathname !== "/" && (
-                <Link href="/">
-                    <button className="group inline-flex gap-1 items-center py-0 translate-y-0.5">
+                <Link href="/" aria-label="Close" className="group inline-flex gap-1 items-center py-0 translate-y-0.5">
                         {/*<span className='group-hover:scale-105 origin-right text-sm transition-transform duration-200'>Close</span>*/}
                         <svg className="group-hover:scale-125 h-7 sm:h-8 transition-transform duration-200"
                             fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"></path>
                         </svg>
-                    </button>
                 </Link>
             )}
         </div>
